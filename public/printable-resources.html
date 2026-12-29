@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2C59">
+    <title>Teach-Easy | Printable Resources</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/dashboard.css?v=5001">
+    <link rel="stylesheet" href="./css/printable-resources.css?v=3">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand">
+                <img src="./assets/teach-easy-logo.png" alt="Teach-Easy Logo">
+            </a>
+            <div class="sidebar-divider"></div>
+            <div class="nav-section-label">YOUR WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Overview</span></a>
+                <a href="my-curriculum.html" class="nav-link"><i data-lucide="book-open"></i><span>My Curriculum</span></a>
+                <a href="lesson-planner.html" class="nav-link"><i data-lucide="calendar-days"></i><span>Lesson Planner</span></a>
+                <a href="homework-revision.html" class="nav-link"><i data-lucide="clipboard-list"></i><span>Homework &amp; Revision</span></a>
+                <a href="printable-resources.html" class="nav-link active"><i data-lucide="printer"></i><span>Printable Resources</span></a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+            <a href="settings.html" class="nav-link"><i data-lucide="settings"></i><span>Settings</span></a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <div class="message-icon"><i data-lucide="lightbulb"></i></div>
+                <p class="message-title">Together for better learning.</p>
+                <p class="message-description">Supporting every learner, every day.</p>
+            </div>
+
+            <button class="logout-button" id="logoutBtn" type="button">
+                <i data-lucide="log-out"></i><span>Log Out</span>
+            </button>
+
+            <div class="sidebar-footer">TEACH-EASY © 2026</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" type="button">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>TEACH-EASY</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>Printable Resources</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="profile-area">
+                    <div class="profile-details">
+                        <span class="profile-label">SIGNED IN AS</span>
+                        <strong id="teacherName">Teacher</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content printable-content">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">CLASSROOM SUPPORT</div>
+                    <h1>Printable Resources</h1>
+                    <p class="page-subtitle">Prepare simple take-home reading notes from your class material.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i data-lucide="book-open-check"></i>
+                </div>
+            </div>
+
+            <div class="workflow-strip">
+                <div class="workflow-step active">
+                    <span class="workflow-number">01</span>
+                    <div>
+                        <strong>Upload material</strong>
+                        <small>Add your class content</small>
+                    </div>
+                </div>
+
+                <i data-lucide="chevron-right"></i>
+
+                <div class="workflow-step">
+                    <span class="workflow-number">02</span>
+                    <div>
+                        <strong>Choose topics</strong>
+                        <small>Tick what you covered</small>
+                    </div>
+                </div>
+
+                <i data-lucide="chevron-right"></i>
+
+                <div class="workflow-step">
+                    <span class="workflow-number">03</span>
+                    <div>
+                        <strong>Create PDF</strong>
+                        <small>Prepare reading notes</small>
+                    </div>
+                </div>
+            </div>
+
+            <section class="resource-panel upload-panel">
+                <div class="panel-heading">
+                    <div class="panel-icon blue-icon">
+                        <i data-lucide="file-up"></i>
+                    </div>
+                    <div>
+                        <h2>Upload your class material</h2>
+                        <p>Upload the PDF you used to teach your lesson.</p>
+                    </div>
+                </div>
+
+                <label class="upload-dropzone" id="uploadArea" for="documentInput">
+                    <input type="file" id="documentInput" accept=".pdf,application/pdf" hidden>
+
+                    <div class="upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </div>
+
+                    <strong>Choose a PDF to upload</strong>
+                    <span>Click here or drag and drop your file</span>
+                    <small>PDF documents only · Maximum 20 MB</small>
+                </label>
+
+                <div class="uploaded-file hidden" id="uploadedFile">
+                    <div class="file-icon">
+                        <i data-lucide="file-pdf"></i>
+                    </div>
+
+                    <div class="file-details">
+                        <strong id="fileName">Class material.pdf</strong>
+                        <span id="fileSize">0 MB</span>
+                    </div>
+
+                    <button class="remove-file" id="removeFile" type="button" aria-label="Remove file">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <div class="extract-status hidden" id="extractStatus">
+                    <div class="status-spinner" id="statusSpinner"></div>
+                    <div>
+                        <strong id="extractTitle">Reading your material...</strong>
+                        <p id="extractMessage">Identifying the subject and lesson topics.</p>
+                    </div>
+                </div>
+
+                <div class="upload-error hidden" id="uploadError" role="alert"></div>
+            </section>
+
+            <section class="resource-panel section-panel hidden" id="sectionPanel">
+                <div class="panel-heading">
+                    <div class="panel-icon gold-icon">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+                    <div>
+                        <h2>Choose the topics you covered</h2>
+                        <p>Review the suggested topics and tick everything taught in class.</p>
+                    </div>
+                </div>
+
+                <div class="resource-settings">
+                    <div class="setting-field">
+                        <label for="resourceSubject">Subject</label>
+                        <select id="resourceSubject">
+                            <option value="">Select subject</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Natural Sciences">Natural Sciences</option>
+                            <option value="Social Sciences">Social Sciences</option>
+                            <option value="Life Skills">Life Skills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="resourceGrade">Grade</label>
+                        <select id="resourceGrade">
+                            <option value="">Select grade</option>
+                            <option>Grade 1</option>
+                            <option>Grade 2</option>
+                            <option>Grade 3</option>
+                            <option>Grade 4</option>
+                            <option>Grade 5</option>
+                            <option>Grade 6</option>
+                            <option>Grade 7</option>
+                            <option>Grade 8</option>
+                            <option>Grade 9</option>
+                            <option>Grade 10</option>
+                            <option>Grade 11</option>
+                            <option>Grade 12</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="lessonTitle">Lesson title</label>
+                        <input type="text" id="lessonTitle" placeholder="e.g. The Rise of the Nazis">
+                    </div>
+                </div>
+
+                <div class="topic-toolbar">
+                    <div>
+                        <strong id="topicCount">0 topics suggested</strong>
+                        <span id="topicHelp">Tick the topics you completed in class.</span>
+                    </div>
+
+                    <div class="coverage-counter">
+                        <strong id="coveredCount">0</strong>
+                        <span>covered</span>
+                    </div>
+                </div>
+
+                <div class="topic-list" id="topicList"></div>
+
+                <div class="selection-note">
+                    <i data-lucide="info"></i>
+                    <p>Unticked topics will appear in the take-home PDF with a short explanation to help students prepare for the next lesson.</p>
+                </div>
+
+                <div class="generate-area">
+                    <div class="generate-copy">
+                        <strong>Ready to prepare the reading notes?</strong>
+                        <span>Only topics not covered in class will be included.</span>
+                    </div>
+
+                    <button class="generate-button" id="generateButton" type="button">
+                        <i data-lucide="file-down"></i>
+                        Generate printable PDF
+                    </button>
+                </div>
+            </section>
+
+            <section class="resource-panel preview-panel hidden" id="previewPanel">
+                <div class="preview-heading">
+                    <div>
+                        <div class="eyebrow">YOUR TAKE-HOME RESOURCE</div>
+                        <h2>Your reading notes are ready!</h2>
+                        <p id="previewDescription">The remaining topics have been prepared.</p>
+                    </div>
+
+                    <div class="preview-ready-icon">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                </div>
+
+                <div class="preview-toolbar">
+                    <div class="preview-file-label">
+                        <i data-lucide="file-text"></i>
+                        <span>Student take-home reading notes</span>
+                    </div>
+
+                    <button class="download-button" id="downloadButton" type="button">
+                        <i data-lucide="download"></i>
+                        Download PDF
+                    </button>
+                </div>
+
+                <div class="document-preview" id="documentPreview"></div>
+
+                <div class="preview-footer">
+                    <button class="secondary-button" id="editSectionsButton" type="button">
+                        <i data-lucide="arrow-left"></i>
+                        Back to topics
+                    </button>
+
+                    <button class="secondary-button" id="newUploadButton" type="button">
+                        <i data-lucide="plus"></i>
+                        Upload new material
+                    </button>
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Done!</span>
+</div>
+
+<script type="module" src="./js/printable-resources.js?v=3"></script>
+</body>
+</html>

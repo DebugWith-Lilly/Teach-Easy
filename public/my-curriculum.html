@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2C59">
+    <title>Teach-Easy | My Curriculum</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="./css/dashboard.css?v=5001">
+    <link rel="stylesheet" href="./css/curriculum.css?v=7003">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand">
+                <img src="./assets/teach-easy-logo.png" alt="Teach-Easy Logo">
+            </a>
+
+            <div class="sidebar-divider"></div>
+            <div class="nav-section-label">YOUR WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="my-curriculum.html" class="nav-link active">
+                    <i data-lucide="book-open"></i>
+                    <span>My Curriculum</span>
+                </a>
+                <a href="lesson-planner.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Lesson Planner</span>
+                </a>
+                <a href="homework-revision.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Homework &amp; Revision</span>
+                </a>
+                <a href="printable-resources.html" class="nav-link">
+                    <i data-lucide="printer"></i>
+                    <span>Printable Resources</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="settings.html" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <div class="message-icon"><i data-lucide="lightbulb"></i></div>
+                <p class="message-title">Together for better learning.</p>
+                <p class="message-description">Supporting every learner, every day.</p>
+            </div>
+
+            <button class="logout-button" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>Log Out</span>
+            </button>
+
+            <div class="sidebar-footer">TEACH-EASY © 2026</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>TEACH-EASY</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>My Curriculum</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+                <div class="profile-area">
+                    <div class="profile-details">
+                        <span class="profile-label">SIGNED IN AS</span>
+                        <strong id="teacherName">Teacher</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content curriculum-content">
+
+            <div class="curriculum-heading">
+                <div class="curriculum-heading-text">
+                    <span class="eyebrow">YOUR TEACHING WORKSPACE</span>
+                    <h1>My Curriculum</h1>
+                    <p>Keep your subjects and teaching materials organised in one place.</p>
+                    <div class="welcome-underline"></div>
+                </div>
+
+                <button class="curriculum-primary-button" id="openSubjectModal" type="button">
+                    <i data-lucide="plus"></i>
+                    Add Subject
+                </button>
+            </div>
+
+            <div class="curriculum-overview">
+
+                <div class="overview-card">
+                    <div class="overview-icon blue-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div>
+                        <span class="overview-label">MY SUBJECTS</span>
+                        <strong id="subjectCount">0</strong>
+                        <p>Subjects added</p>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon yellow-icon">
+                        <i data-lucide="images"></i>
+                    </div>
+                    <div>
+                        <span class="overview-label">MY MATERIALS</span>
+                        <strong id="materialCount">0</strong>
+                        <p>Images uploaded</p>
+                    </div>
+                </div>
+
+                <div class="overview-card pdf-overview-card">
+                    <div class="overview-icon pdf-icon">
+                        <i data-lucide="file-pdf"></i>
+                    </div>
+
+                    <div class="pdf-overview-details">
+                        <span class="overview-label">UPLOAD PDF</span>
+                        <strong id="pdfCount">0</strong>
+                        <p>Curriculum document</p>
+                    </div>
+
+                    <button class="pdf-upload-button" id="openPdfUpload"
+                            type="button" aria-label="Upload curriculum PDF"
+                            title="Upload curriculum PDF">
+                        <i data-lucide="upload"></i>
+                    </button>
+                </div>
+            </div>
+
+            <section class="subjects-section">
+                <div class="curriculum-section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR LEARNING MATERIALS</span>
+                        <h2>Your Subjects</h2>
+                        <p>Manage your subjects and upload pictures of your teaching materials.</p>
+                    </div>
+
+                    <div class="subject-search">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="subjectSearch" placeholder="Search subjects...">
+                    </div>
+                </div>
+
+                <div class="page-error" id="pageError" hidden></div>
+                <div class="subject-grid" id="subjectGrid"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state-icon"><i data-lucide="book-open"></i></div>
+                    <h3>Your curriculum starts here</h3>
+                    <p>Add your first subject to start organising your teaching materials.</p>
+                    <button class="curriculum-primary-button" id="emptyAddBtn" type="button">
+                        <i data-lucide="plus"></i>
+                        Add your first subject
+                    </button>
+                </div>
+
+                <div class="empty-state" id="noResults" hidden>
+                    <div class="empty-state-icon"><i data-lucide="search"></i></div>
+                    <h3>No subjects found</h3>
+                    <p>Try searching with a different subject name.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+
+<!-- ADD SUBJECT -->
+<div class="modal-backdrop" id="subjectModal" aria-hidden="true">
+    <div class="modal-card">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">YOUR CURRICULUM</span>
+                <h2>Add a Subject</h2>
+                <p>Enter the details of your subject below.</p>
+            </div>
+            <button class="modal-close" id="closeSubjectModal" type="button">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="subjectForm">
+            <label for="subjectName">Subject name</label>
+            <input type="text" id="subjectName" placeholder="e.g. Mathematics" required maxlength="60">
+
+            <label for="subjectGrade">Grade</label>
+            <select id="subjectGrade" required>
+                <option value="">Select a grade</option>
+                <option>Grade R</option>
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+            </select>
+
+            <label for="subjectDescription">Description <span>(optional)</span></label>
+            <textarea id="subjectDescription" rows="3" maxlength="250"
+                      placeholder="A short description of this subject..."></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelSubject">Cancel</button>
+                <button type="submit" class="curriculum-primary-button">Save Subject</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PDF PREVIEW -->
+<div class="modal-backdrop pdf-backdrop" id="pdfPreviewModal" aria-hidden="true">
+    <div class="pdf-preview-card">
+
+        <div class="pdf-preview-header">
+            <div class="pdf-heading-icon"><i data-lucide="file-pdf"></i></div>
+
+            <div class="pdf-heading-text">
+                <span class="eyebrow">CURRICULUM DOCUMENT</span>
+                <h2 id="pdfPreviewTitle">PDF Preview</h2>
+                <p id="pdfPreviewSubtitle">Review your document before continuing.</p>
+            </div>
+
+            <button class="modal-close" id="closePdfPreview" type="button">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="pdf-preview-toolbar">
+            <span><i data-lucide="eye"></i> Document preview</span>
+            <span id="pdfPageNumber">Page 1</span>
+        </div>
+
+        <div class="pdf-canvas-container" id="pdfCanvasContainer">
+            <div class="pdf-loading" id="pdfLoading">
+                <i data-lucide="loader-circle"></i>
+                <p>Preparing your preview...</p>
+            </div>
+            <canvas id="pdfCanvas"></canvas>
+        </div>
+
+        <div class="pdf-preview-footer">
+            <div class="pdf-preview-note">
+                <i data-lucide="info"></i>
+                <span>Your curriculum text will be saved for your Lesson Planner.</span>
+            </div>
+
+            <button class="curriculum-primary-button" id="pdfNextButton" type="button" disabled>
+                Continue
+                <i data-lucide="arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<input type="file" id="materialInput" hidden multiple
+       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+<input type="file" id="pdfInput" hidden accept=".pdf,application/pdf">
+
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Success</span>
+</div>
+
+<script type="module" src="./js/curriculum.js?v=7003"></script>
+</body>
+</html>

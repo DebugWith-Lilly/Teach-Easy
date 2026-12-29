@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2C59">
+
+    <title>Teach-Easy | Homework & Revision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/dashboard.css?v=5001">
+    <link rel="stylesheet" href="./css/homework-revision.css?v=1001">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+
+            <a href="dashboard.html" class="brand">
+                <img src="./assets/teach-easy-logo.png" alt="Teach-Easy Logo">
+            </a>
+
+            <div class="sidebar-divider"></div>
+            <div class="nav-section-label">YOUR WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="my-curriculum.html" class="nav-link">
+                    <i data-lucide="book-open"></i>
+                    <span>My Curriculum</span>
+                </a>
+
+                <a href="lesson-planner.html" class="nav-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Lesson Planner</span>
+                </a>
+
+                <a href="homework-revision.html" class="nav-link active">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Homework &amp; Revision</span>
+                </a>
+
+                <a href="printable-resources.html" class="nav-link">
+                    <i data-lucide="printer"></i>
+                    <span>Printable Resources</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="settings.html" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <div class="message-icon">
+                    <i data-lucide="lightbulb"></i>
+                </div>
+
+                <p class="message-title">Together for better learning.</p>
+                <p class="message-description">Supporting every learner, every day.</p>
+            </div>
+
+            <button class="logout-button" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>Log Out</span>
+            </button>
+
+            <div class="sidebar-footer">TEACH-EASY © 2026</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>TEACH-EASY</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>Homework &amp; Revision</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="profile-area">
+                    <div class="profile-details">
+                        <span class="profile-label">SIGNED IN AS</span>
+                        <strong id="teacherName">Teacher</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-content homework-content">
+
+            <div class="homework-heading">
+                <div>
+                    <span class="eyebrow">CREATE • PRACTISE • LEARN</span>
+                    <h1>Homework &amp; Revision</h1>
+                    <p>Turn your teaching materials into printable learner assessments.</p>
+                    <div class="welcome-underline"></div>
+                </div>
+
+                <div class="heading-illustration">
+                    <i data-lucide="notebook-pen"></i>
+                </div>
+            </div>
+
+            <!-- WORKFLOW -->
+            <div class="workflow-steps">
+                <div class="workflow-step active">
+                    <span>01</span>
+                    <div>
+                        <strong>Upload material</strong>
+                        <small>Choose your document</small>
+                    </div>
+                </div>
+
+                <div class="workflow-line"></div>
+
+                <div class="workflow-step">
+                    <span>02</span>
+                    <div>
+                        <strong>Prepare test</strong>
+                        <small>Choose grade and subject</small>
+                    </div>
+                </div>
+
+                <div class="workflow-line"></div>
+
+                <div class="workflow-step">
+                    <span>03</span>
+                    <div>
+                        <strong>Preview &amp; print</strong>
+                        <small>Download your test</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPLOAD SECTION -->
+            <section class="homework-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">STEP 01</span>
+                        <h2>Upload learning material</h2>
+                        <p>Upload the PDF you want to use as the basis of your test.</p>
+                    </div>
+
+                    <div class="panel-heading-icon">
+                        <i data-lucide="file-up"></i>
+                    </div>
+                </div>
+
+                <input type="file" id="documentInput" accept=".pdf,application/pdf" hidden>
+
+                <button type="button" class="upload-area" id="uploadArea">
+                    <span class="upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </span>
+
+                    <strong>Drop your PDF here</strong>
+                    <span>or click to browse your files</span>
+                    <small>PDF documents only · Maximum 20 MB</small>
+                </button>
+
+                <div class="uploaded-file" id="uploadedFile" hidden>
+                    <div class="uploaded-file-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+
+                    <div class="uploaded-file-details">
+                        <strong id="fileName">Document.pdf</strong>
+                        <span id="fileSize">0 MB</span>
+                    </div>
+
+                    <span class="file-ready">
+                        <i data-lucide="check-circle"></i>
+                        Uploaded
+                    </span>
+
+                    <button type="button" class="remove-file" id="removeFile" aria-label="Remove file">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <div class="extract-status" id="extractStatus" hidden>
+                    <span class="loading-spinner"></span>
+                    <span id="extractMessage">Reading your document...</span>
+                </div>
+
+                <div class="document-extract" id="documentExtract" hidden>
+                    <i data-lucide="file-check-2"></i>
+                    <div>
+                        <strong>Document text extracted</strong>
+                        <p id="extractSummary">Your material is ready to use.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TEST SETTINGS -->
+            <section class="homework-panel settings-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">STEP 02</span>
+                        <h2>Test details</h2>
+                        <p>Choose the learner level and assessment topic.</p>
+                    </div>
+
+                    <div class="panel-heading-icon gold-heading-icon">
+                        <i data-lucide="sliders-horizontal"></i>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="field-group">
+                        <label for="gradeSelect">GRADE</label>
+                        <select id="gradeSelect">
+                            <option value="Grade 1">Grade 1</option>
+                            <option value="Grade 2">Grade 2</option>
+                            <option value="Grade 3" selected>Grade 3</option>
+                            <option value="Grade 4">Grade 4</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                            <option value="Grade 12">Grade 12</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="subjectSelect">SUBJECT</label>
+                        <select id="subjectSelect">
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="English" selected>English</option>
+                            <option value="History">History</option>
+                            <option value="Natural Sciences">Natural Sciences</option>
+                            <option value="Geography">Geography</option>
+                            <option value="Life Skills">Life Skills</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group full-field">
+                        <label for="topicInput">LESSON TOPIC</label>
+                        <input
+                            type="text"
+                            id="topicInput"
+                            placeholder="e.g. Fractions, The Rise of the Nazis, Poetry"
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="questionCount">NUMBER OF QUESTIONS</label>
+                        <select id="questionCount">
+                            <option value="5">5 questions</option>
+                            <option value="10" selected>10 questions</option>
+                            <option value="15">15 questions</option>
+                            <option value="20">20 questions</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="difficultySelect">DIFFICULTY</label>
+                        <select id="difficultySelect">
+                            <option value="Easy">Easy</option>
+                            <option value="Standard" selected>Standard</option>
+                            <option value="Challenging">Challenging</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="generate-area">
+                    <div class="generate-note">
+                        <i data-lucide="info"></i>
+                        <span>Your uploaded document will be used as the source material.</span>
+                    </div>
+
+                    <button type="button" class="generate-button" id="generateButton" disabled>
+                        <i data-lucide="file-check"></i>
+                        Generate test paper
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- PREVIEW SECTION -->
+            <section class="preview-section" id="previewSection" hidden>
+
+                <div class="preview-heading">
+                    <div>
+                        <span class="section-kicker">STEP 03</span>
+                        <h2>Your test paper is ready</h2>
+                        <p>Review the printable paper before downloading.</p>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button type="button" class="secondary-button" id="regenerateButton">
+                            <i data-lucide="refresh-cw"></i>
+                            Regenerate
+                        </button>
+
+                        <button type="button" class="print-button" id="printButton">
+                            <i data-lucide="download"></i>
+                            Download / Print PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-toolbar">
+                    <span><i data-lucide="eye"></i> A4 DOCUMENT PREVIEW</span>
+                    <span id="previewPageCount">Printable test</span>
+                </div>
+
+                <div class="paper-preview">
+                    <article class="test-paper" id="testPaper"></article>
+                </div>
+
+            </section>
+
+            <div class="empty-preview" id="emptyPreview">
+                <div class="empty-preview-icon">
+                    <i data-lucide="file-search"></i>
+                </div>
+                <strong>Your test preview will appear here</strong>
+                <p>Upload a document and generate a test paper to get started.</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Success</span>
+</div>
+
+<script type="module" src="./js/homework-revision.js?v=1001"></script>
+
+</body>
+</html>

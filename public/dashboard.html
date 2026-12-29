@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2C59">
+
+    <title>Teach-Easy | Dashboard</title>
+
+    <!-- Friendly typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="./css/dashboard.css?v=5001">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-top">
+
+                <a href="dashboard.html" class="brand">
+                    <img src="./assets/teach-easy-logo.png" alt="Teach-Easy Logo">
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="nav-section-label">YOUR WORKSPACE</div>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="my-curriculum.html" class="nav-link">
+                        <i data-lucide="book-open"></i>
+                        <span>My Curriculum</span>
+                    </a>
+
+                    <a href="lesson-planner.html" class="nav-link">
+                        <i data-lucide="calendar-days"></i>
+                        <span>Lesson Planner</span>
+                    </a>
+
+                    <a href="homework-revision.html" class="nav-link">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Homework &amp; Revision</span>
+                    </a>
+
+                    <a href="printable-resources.html" class="nav-link">
+                        <i data-lucide="printer"></i>
+                        <span>Printable Resources</span>
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="settings.html" class="nav-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+
+            </div>
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-message">
+
+                    <div class="message-icon">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+
+                    <p class="message-title">
+                        Together for better learning.
+                    </p>
+
+                    <p class="message-description">
+                        Supporting every learner, every day.
+                    </p>
+
+                </div>
+
+                <button class="logout-button" id="logoutBtn">
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+                </button>
+
+                <div class="sidebar-footer">
+                    TEACH-EASY © 2026
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>TEACH-EASY</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>Overview</strong>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="topbar-date" id="currentDate"></div>
+
+                    <div class="profile-area">
+
+                        <div class="profile-details">
+                            <span class="profile-label">SIGNED IN AS</span>
+                            <strong id="teacherName">Teacher</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD WORKSPACE -->
+            <section class="dashboard-content">
+
+                <!-- WELCOME -->
+                <div class="welcome-section">
+
+                    <div class="welcome-text">
+
+                        <span class="eyebrow">
+                            YOUR TEACHING WORKSPACE
+                        </span>
+
+                        <h1>
+                            Welcome back,
+                            <span id="welcomeName">Teacher</span>!
+                        </h1>
+
+                        <p>
+                            Ready to make learning a little more wonderful today?
+                        </p>
+
+                        <div class="welcome-underline"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <section class="modules-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">LET'S GET STARTED</span>
+                            <h2>What would you like to do?</h2>
+                            <p>Your teaching tools, all in one happy place.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="module-grid">
+
+                        <!-- UPLOAD CURRICULUM -->
+                        <button class="module-card card-blue" id="uploadBtn" type="button">
+
+                            <div class="module-icon">
+                                <i data-lucide="cloud-upload"></i>
+                            </div>
+
+                            <div class="module-card-content">
+
+                                <h3>Upload Curriculum</h3>
+
+                                <p>
+                                    Bring your teaching materials together. Upload your curriculum and get started.
+                                </p>
+
+                            </div>
+
+                            <div class="module-card-action">
+                                <span>UPLOAD RESOURCES</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+
+                        </button>
+
+                        <!-- GENERATE HOMEWORK -->
+                        <a href="homework-revision.html" class="module-card card-yellow">
+
+                            <div class="module-icon">
+                                <i data-lucide="notebook-pen"></i>
+                            </div>
+
+                            <div class="module-card-content">
+
+                                <h3>Generate Homework</h3>
+
+                                <p>
+                                    Create fun, personalised homework and revision activities for your learners.
+                                </p>
+
+                            </div>
+
+                            <div class="module-card-action">
+                                <span>CREATE HOMEWORK</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+
+                        </a>
+
+                        <!-- CREATE SCHEDULE -->
+                        <a href="lesson-planner.html" class="module-card card-blue-dark">
+
+                            <div class="module-icon">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <div class="module-card-content">
+
+                                <h3>Create Schedule</h3>
+
+                                <p>
+                                    Organise lessons, learning activities and homework into a helpful daily plan.
+                                </p>
+
+                            </div>
+
+                            <div class="module-card-action">
+                                <span>PLAN YOUR DAY</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+
+                        </a>
+
+                        <!-- DOWNLOAD HOME SCHEDULE -->
+                        <a href="printable-resources.html" class="module-card card-yellow-light">
+
+                            <div class="module-icon">
+                                <i data-lucide="file-down"></i>
+                            </div>
+
+                            <div class="module-card-content">
+
+                                <h3>Download Home Schedule</h3>
+
+                                <p>
+                                    Get a ready-to-share learning schedule for learners and their families.
+                                </p>
+
+                            </div>
+
+                            <div class="module-card-action">
+                                <span>DOWNLOAD SCHEDULE</span>
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- FILE INPUT -->
+    <input
+        type="file"
+        id="fileInput"
+        hidden
+        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
+    >
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage">Success</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="./js/dashboard.js?v=4001"></script>
+
+</body>
+</html>
